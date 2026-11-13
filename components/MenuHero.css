@@ -1,0 +1,31 @@
+.mhero {
+  display: grid;
+  place-items: center;
+  height: 18rem;
+  padding: 0 1rem;
+  text-align: center;
+  color: #fff;
+  background-color: var(--coffee);
+  background-size: cover;
+  background-position: center;
+}
+.mhero h1 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.75);
+}
+.mhero p {
+  margin-top: 0.5rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+@media (min-width: 768px) {
+  .mhero {
+    height: 22rem;
+  }
+  .mhero h1 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}

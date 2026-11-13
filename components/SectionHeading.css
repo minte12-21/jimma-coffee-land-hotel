@@ -1,0 +1,5 @@
+.sh{margin-bottom:2rem;text-align:center}
+.sh-label{font-size:.875rem;font-weight:600;letter-spacing:.1em;color:var(--gold)}
+.sh-title{font-size:1.875rem;line-height:2.25rem;font-weight:700}
+.sh-sub{margin-top:.25rem;font-size:.875rem;opacity:.8}
+@media(min-width:768px){.sh-title{font-size:2.25rem;line-height:2.5rem}}

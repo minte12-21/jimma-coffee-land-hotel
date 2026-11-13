@@ -1,0 +1,207 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-start; /* Changed from center to push content up */
+  min-height: 72vh;
+  overflow: hidden;
+  background: var(--coffee);
+  color: #fff;
+}
+
+/* =========================================
+   MOBILE ONLY DARKENING (Screens < 768px)
+   ========================================= */
+@media (max-width: 767px) {
+  .hero-bg {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(20, 10, 5, 0.85) 0%,   /* Very dark at the top */
+        rgba(20, 10, 5, 0.65) 50%,  /* Fades to medium dark behind text */
+        rgba(20, 10, 5, 0.2) 80%,   /* Almost transparent near the building */
+        rgba(20, 10, 5, 0) 100%     /* Fully transparent at the bottom */
+      ),
+      url(/images/hero-mobile.png) center/cover no-repeat !important;
+  }
+}
+
+/* --- DEFAULT / MOBILE FIRST BASE STYLES --- */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  /* Base image (will be overridden by mobile media query above) */
+  background: url(/images/hero-mobile.png) center/cover no-repeat;
+}
+
+.hero-inner {
+  position: relative;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  /* Reduced top padding from 6rem to 3rem to move text UP */
+  padding: 3rem 1.25rem 5rem; 
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-inner > * {
+  opacity: 0;
+}
+
+body.ready .hero-inner > * {
+  animation: heroUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+body.ready .hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
+body.ready .hero-inner > *:nth-child(3) { animation-delay: 0.3s; }
+body.ready .hero-inner > *:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes heroUp {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-welcome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem; /* Made slightly smaller */
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  /* Increased shadow to make it readable without the dimming overlay */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 1); 
+}
+
+.hero-welcome::after {
+  content: "";
+  width: 2rem; /* Made the line slightly shorter */
+  height: 2px;
+  background: var(--gold);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.hero-title {
+  margin-top: 0.5rem;
+  font-size: 2rem; /* Made smaller (was 2.4rem) */
+  line-height: 1.15;
+  font-weight: 700;
+  /* Very strong shadow so white text pops against the sky */
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 1), 0 1px 5px rgba(0, 0, 0, 1);
+}
+
+.hero-title span {
+  color: var(--gold);
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 1), 0 1px 5px rgba(0, 0, 0, 1);
+}
+
+.hero-sub {
+  margin-top: 0.75rem;
+  max-width: 28rem;
+  font-size: 0.9rem; /* Added smaller font size */
+  line-height: 1.4;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 1), 0 1px 4px rgba(0, 0, 0, 1);
+}
+
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem; /* Slightly reduced margin */
+}
+
+.hero-outline {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(20, 10, 5, 0.4); 
+  backdrop-filter: blur(4px); 
+}
+
+.hero-outline:hover {
+  background: #fff;
+  color: var(--coffee);
+}
+
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem; 
+  display: none;
+  width: 1.6rem;
+  height: 2.6rem;
+  margin-left: -0.8rem;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1rem;
+}
+
+.hero-scroll span {
+  position: absolute;
+  left: 50%;
+  top: 0.45rem;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: var(--gold);
+  animation: wheel 1.6s ease-in-out infinite;
+}
+
+@keyframes wheel {
+  0% { opacity: 0; transform: translateY(0); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+
+/* --- DESKTOP VIEW (Screens 768px and wider) --- */
+@media (min-width: 768px) {
+  .hero {
+    min-height: 80vh;
+    align-items: center; /* Puts content back in the center for desktop */
+  }
+
+  /* Re-add the dark gradient for desktop so the wide image looks good */
+  .hero-bg {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(20, 10, 5, 0.85) 0%,   
+        rgba(20, 10, 5, 0.5) 45%,   
+        rgba(20, 10, 5, 0.1) 75%,   
+        rgba(20, 10, 5, 0) 100%
+      ),
+      url(/images/hero.jpg) center/cover no-repeat;
+  }
+
+  .hero-inner {
+    padding: 5rem 1.5rem 8rem;
+  }
+
+  /* Restore original sizes for Desktop */
+  .hero-welcome {
+    font-size: 0.8rem;
+  }
+  
+  .hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+  }
+
+  .hero-btns {
+    margin-top: 1.75rem;
+  }
+
+  .hero-scroll {
+    display: block;
+    bottom: 4.5rem;
+  }
+}

@@ -1,0 +1,7 @@
+.ls{display:flex;gap:.25rem}
+.ls button{border-radius:.25rem;padding:.125rem .5rem;font-size:.75rem;font-weight:600}
+.ls-light button{color:rgba(255,255,255,.8)}
+.ls-dark button{color:rgba(59,31,18,.7)}
+html.dark .ls-dark button{color:rgba(255,255,255,.7)}
+.ls button:hover{color:var(--gold)}
+.ls button.active{background:var(--gold);color:var(--coffee)}

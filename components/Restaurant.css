@@ -1,0 +1,36 @@
+.resto {
+  scroll-margin-top: 5rem;
+  background-color: var(--coffee);
+  background-size: cover;
+  background-position: right;
+  color: #fff;
+}
+.resto-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+.resto-label {
+  color: var(--gold);
+}
+.resto h2 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+}
+.resto-sub {
+  margin: 0.75rem 0 1.25rem;
+  max-width: 24rem;
+  font-size: 0.875rem;
+}
+@media (min-width: 768px) {
+  .resto h2 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .resto {
+    background-attachment: fixed;
+  }
+}

@@ -1,0 +1,184 @@
+.book {
+  display: grid;
+  max-width: 64rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--card);
+  box-shadow: 0 25px 50px rgba(59, 31, 18, 0.25);
+  scroll-margin-top: 6rem;
+}
+.book-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 2rem 1.5rem;
+  color: #fff;
+  background:
+    linear-gradient(160deg, rgba(30, 15, 8, 0.88), rgba(59, 31, 18, 0.8)),
+    url(/images/building.jpg) center/cover;
+}
+.book-glow {
+  position: absolute;
+  right: -5rem;
+  top: -5rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(224, 168, 74, 0.55),
+    transparent 65%
+  );
+  animation: glow 5s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    transform: scale(1.25);
+    opacity: 0.7;
+  }
+}
+.book-side h3 {
+  position: relative;
+  font-size: 1.75rem;
+  line-height: 2.1rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.book-side p {
+  position: relative;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+.book-call {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgba(224, 168, 74, 0.7);
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.book-call:hover {
+  background: var(--gold);
+  color: var(--coffee);
+}
+
+.book-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+  padding: 1.5rem;
+}
+.book-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.book-field > span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.book-field > input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1.5px solid var(--inp-border);
+  border-radius: 0.75rem;
+  background: var(--inp-bg);
+  color: var(--inp-text);
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+html.dark .book-field > input {
+  color-scheme: dark;
+}
+.book-field > input:focus,
+.book-guests:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(224, 168, 74, 0.2);
+}
+.book-guests {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1.5px solid var(--inp-border);
+  border-radius: 0.75rem;
+  background: var(--inp-bg);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.book-guests button {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.3rem;
+  color: var(--gold);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.book-guests button:hover {
+  background: var(--gold);
+  color: var(--coffee);
+}
+.book-guests input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--inp-text);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+}
+.book-guests input::-webkit-outer-spin-button,
+.book-guests input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.book-submit {
+  justify-content: center;
+  padding: 0.9rem;
+  font-size: 1rem;
+}
+
+@media (min-width: 560px) {
+  .book-form {
+    grid-template-columns: 1fr 1fr;
+    padding: 2rem;
+  }
+  .book-wide,
+  .book-submit {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 768px) {
+  .book {
+    grid-template-columns: 5fr 7fr;
+  }
+  .book-side {
+    padding: 2.5rem 2rem;
+  }
+}

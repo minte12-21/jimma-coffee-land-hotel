@@ -1,0 +1,174 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;600&display=swap");
+:root {
+  --coffee: #3b1f12;
+  --gold: #e0a84a;
+  --cream: #fbf3e6;
+  --bg: #fbf3e6;
+  --text: #3b1f12;
+  --card: #ffffff;
+  --nav: rgba(251, 243, 230, 0.95);
+  --soft: rgba(255, 255, 255, 0.5);
+  --inp-bg: rgba(255, 255, 255, 0.8);
+  --inp-border: #fde68a;
+  --inp-text: #3b1f12;
+}
+html.dark {
+  --bg: #150d08;
+  --text: #f3e6d3;
+  --card: #24160e;
+  --nav: rgba(28, 17, 10, 0.95);
+  --soft: rgba(0, 0, 0, 0.2);
+  --inp-bg: #24160e;
+  --inp-border: #4a3020;
+  --inp-text: #ffffff;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  overflow-x: clip;
+}
+html.lock {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Poppins, "Noto Sans Ethiopic", sans-serif;
+  line-height: 1.5;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+::selection {
+  background: var(--gold);
+  color: var(--coffee);
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+.serif {
+  font-family: "Playfair Display", serif;
+}
+.container {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    background 0.3s;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.6s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+.btn:hover::after {
+  left: 130%;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--coffee);
+}
+.btn-dark {
+  background: var(--coffee);
+  color: #fff;
+}
+html.dark .btn-dark {
+  background: var(--gold);
+  color: var(--coffee);
+}
+.btn-ring {
+  border: 1px solid var(--gold);
+}
+.card {
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.inp {
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid var(--inp-border);
+  background: var(--inp-bg);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--inp-text);
+  outline: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.inp:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(224, 168, 74, 0.2);
+}

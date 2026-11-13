@@ -1,0 +1,223 @@
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--nav);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+  transition:
+    padding 0.3s,
+    box-shadow 0.3s;
+}
+.nav-wrap.scrolled .nav {
+  padding: 0.4rem 1rem;
+  box-shadow: 0 8px 24px rgba(59, 31, 18, 0.18);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1rem;
+  font-weight: 700;
+}
+.nav-logo img {
+  height: 2.6rem;
+  width: auto;
+  transition: transform 0.5s;
+}
+.nav-logo:hover img {
+  transform: rotate(-8deg) scale(1.1);
+}
+.nav-links,
+.nav-right {
+  display: none;
+}
+.nav-phone {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.nav-phone svg {
+  color: var(--gold);
+}
+.nav-phone:hover {
+  color: var(--gold);
+}
+.theme-btn {
+  display: flex;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  padding: 0.5rem;
+  color: var(--gold);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.4s;
+}
+.theme-btn:hover {
+  background: var(--gold);
+  color: var(--coffee);
+  transform: rotate(25deg);
+}
+
+.nav-burger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--gold);
+}
+.nav-burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+.nav-burger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-burger.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-burger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--card);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease;
+}
+.nav-panel.open {
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+.panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.25rem 1.5rem;
+}
+.panel-link {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateX(-16px);
+  transition:
+    opacity 0.35s,
+    transform 0.35s,
+    background 0.2s;
+}
+.nav-panel.open .panel-link {
+  opacity: 1;
+  transform: none;
+}
+.panel-link:hover {
+  background: rgba(224, 168, 74, 0.18);
+}
+.panel-link.active {
+  background: var(--coffee);
+  color: #fff;
+}
+html.dark .panel-link.active {
+  background: var(--gold);
+  color: var(--coffee);
+}
+.panel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(224, 168, 74, 0.35);
+}
+.panel-book {
+  margin-top: 1rem;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+@media (min-width: 1100px) {
+  .nav {
+    padding: 0.75rem 2rem;
+  }
+  .nav-wrap.scrolled .nav {
+    padding: 0.4rem 2rem;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0.15rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .nav-links a {
+    position: relative;
+    white-space: nowrap;
+    border-radius: 999px;
+    padding: 0.4rem 0.8rem;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.1rem;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover {
+    color: var(--gold);
+  }
+  .nav-links a:hover::after {
+    transform: scaleX(1);
+  }
+  .nav-links a.active {
+    background: var(--coffee);
+    color: #fff;
+  }
+  .nav-links a.active::after {
+    display: none;
+  }
+  html.dark .nav-links a.active {
+    background: var(--gold);
+    color: var(--coffee);
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .nav-burger,
+  .nav-panel {
+    display: none;
+  }
+}
