@@ -58,7 +58,7 @@ export default function Footer() {
           <h4>{t("info")}</h4>
           <p>
             <FaPhoneAlt />
-            +251 911 123 456
+            +251 96 080 0960
           </p>
           <p>
             <FaEnvelope />
