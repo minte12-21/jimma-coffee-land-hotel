@@ -7,8 +7,7 @@ import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import BookingForm from "./BookingForm";
 // 👉 Later, replace this with the "src" value of your own Google Maps embed code
-const MAP_EMBED =
-  "https://www.google.com/maps?q=Jimma,+Ethiopia&z=14&output=embed";
+const MAP_EMBED ="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5025.069792156752!2d36.83076511152869!3d7.6666648923180984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17adb882f6e6a777%3A0x9a7d39ed0eaf6e30!2sCoffee%20Land%20Hotel!5e1!3m2!1sen!2set!4v1794578225170!5m2!1sen!2set";
 export default function Contact() {
   const { t } = useApp();
   const [ct, setCt] = useState({ name: "", email: "", message: "" });
@@ -43,7 +42,7 @@ export default function Contact() {
                 <span className="contact-ic">
                   <FaPhoneAlt />
                 </span>
-                +251 911 123 456
+                +251 96 080 0960
               </div>
               <div className="contact-item">
                 <span className="contact-ic">

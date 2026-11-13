@@ -34,7 +34,7 @@ export default function BookingForm() {
         <p>{t("bookSub")}</p>
         <a href="tel:+251911123456" className="book-call">
           <FaPhoneAlt />
-          +251 911 123 456
+          +251 96 080 0960
         </a>
       </div>
       <form className="book-form" onSubmit={submit}>
