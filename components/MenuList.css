@@ -22,10 +22,15 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  cursor: pointer;
   animation: mfade 0.6s backwards;
   transition:
     transform 0.4s,
     box-shadow 0.4s;
+}
+.mitem:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 @keyframes mfade {
   from {
@@ -89,6 +94,133 @@
   margin-top: 2.5rem;
   text-align: center;
 }
+
+/* ---------- Search bar ---------- */
+.msearch {
+  position: relative;
+  max-width: 32rem;
+  margin: 0 auto 1.25rem;
+}
+.msearch-input {
+  border-radius: 999px;
+  padding: 0.8rem 2.75rem;
+  font-size: 0.9rem;
+}
+.msearch-icon {
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.msearch-clear {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.msearch-clear:hover {
+  opacity: 1;
+}
+
+/* ---------- Food detail popup ---------- */
+.mmodal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(20, 10, 5, 0.6);
+  animation: mbackdrop 0.25s;
+}
+.mmodal {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 1rem;
+  animation: mpop 0.3s;
+}
+@keyframes mbackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mpop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mmodal-img img {
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+}
+.mmodal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--coffee);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+html.dark .mmodal-close {
+  background: var(--gold);
+  color: var(--coffee);
+}
+.mmodal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.mmodal-cat {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.mmodal-body h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.mmodal-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+.mmodal-price {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  padding: 0.3rem 1rem;
+}
+
 @media (min-width: 768px) {
   .mlist {
     padding: 2.5rem 1.5rem 3.5rem;

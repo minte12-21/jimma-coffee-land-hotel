@@ -2,109 +2,131 @@
 import "./MenuList.css";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { FaSearch, FaTimes } from "react-icons/fa";
 import { useApp, API } from "../lib/ctx";
-// 👉 DEMO MODE: shows the 8 sample foods below.
-//    Set to false later to load the foods added from the admin dashboard (API).
-const USE_DEMO = true;
-const demo = [
-  {
-    id: 1,
-    name: "Grilled Beef Tibs",
-    nameAm: "የተጠበሰ ጥብስ",
-    description: "Tender grilled beef served with fresh vegetables and rice.",
-    descAm: "የተጠበሰ የበሬ ስጋ ከአትክልትና ሩዝ ጋር።",
-    price: 420,
-    category: "Main",
-  },
-  {
-    id: 2,
-    name: "Doro Wat",
-    nameAm: "ዶሮ ወጥ",
-    description: "Spicy chicken stew with a boiled egg, served with injera.",
-    descAm: "ቅመም የበዛበት የዶሮ ወጥ ከእንቁላል ጋር በእንጀራ።",
-    price: 380,
-    category: "Main",
-  },
-  {
-    id: 3,
-    name: "Special Kitfo",
-    nameAm: "ልዩ ክትፎ",
-    description:
-      "Minced beef seasoned with spiced butter and chili, with cheese.",
-    descAm: "በቅቤና ሚጥሚጣ የተዘጋጀ የተከተፈ ስጋ ከአይብ ጋር።",
-    price: 450,
-    category: "Main",
-  },
-  {
-    id: 4,
-    name: "Firfir",
-    nameAm: "ፍርፍር",
-    description: "Shredded injera simmered in a rich berbere sauce.",
-    descAm: "በበርበሬ ወጥ የተሰራ የእንጀራ ፍርፍር።",
-    price: 220,
-    category: "Breakfast",
-  },
-  {
-    id: 5,
-    name: "Jimma Coffee",
-    nameAm: "የጅማ ቡና",
-    description: "Freshly roasted Jimma coffee, served traditionally.",
-    descAm: "አዲስ የተቆላ የጅማ ቡና።",
-    price: 45,
-    category: "Drinks",
-  },
-  {
-    id: 6,
-    name: "Macchiato",
-    nameAm: "ማኪያቶ",
-    description: "Smooth espresso topped with a touch of creamy milk.",
-    descAm: "ለስላሳ ወተት ያለው ጣፋጭ ማኪያቶ።",
-    price: 60,
-    category: "Drinks",
-  },
-  {
-    id: 7,
-    name: "Fresh Fruit Juice",
-    nameAm: "ፍሬሽ ጁስ",
-    description: "Layered avocado, mango and papaya juice.",
-    descAm: "ከአቮካዶ፣ ማንጎና ፓፓያ የተሰራ ትኩስ ጁስ።",
-    price: 90,
-    category: "Drinks",
-  },
-  {
-    id: 8,
-    name: "Chocolate Cake",
-    nameAm: "የቸኮሌት ኬክ",
-    description: "Soft and rich chocolate cake, freshly baked.",
-    descAm: "ለስላሳና ጣፋጭ አዲስ የተጋገረ የቸኮሌት ኬክ።",
-    price: 150,
-    category: "Dessert",
-  },
-];
+
+// Amharic names for the admin's categories. Any category not listed
+// here (e.g. one added later) simply shows its original name.
+const CAT_AM = {
+  Breakfast: "ቁርስ",
+  Lunch: "ምሳ",
+  Dinner: "እራት",
+  Drinks: "መጠጦች",
+  Rooms: "ክፍሎች",
+  General: "አጠቃላይ",
+  Main: "ዋና ምግብ",
+  Dessert: "ጣፋጭ",
+};
+
+// Maps a row from the backend (/api/products) to the shape this
+// component renders, so the markup and styling stay unchanged.
+function fromApi(p) {
+  return {
+    id: p.id,
+    name: p.title,
+    nameAm: p.title_am,
+    description: p.description,
+    descAm: p.description_am,
+    price: p.price,
+    category: p.category,
+    imageUrl: p.image_url,
+  };
+}
+
+// MySQL returns DECIMAL as "400.00" — show 400, or 400.50 if needed.
+function formatPrice(value) {
+  const n = Number(value);
+  if (Number.isNaN(n)) return value;
+  return Number.isInteger(n) ? n : n.toFixed(2);
+}
+
 export default function MenuList() {
   const { t, lang } = useApp();
+  const am = lang === "am";
   const [items, setItems] = useState(null);
   const [cat, setCat] = useState("all");
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(null);
+
   useEffect(() => {
-    if (USE_DEMO) {
-      setItems(demo);
-      return;
-    }
-    fetch(API + "/api/menu")
-      .then((r) => r.json())
-      .then((d) => setItems(d.length ? d : demo))
-      .catch(() => setItems(demo));
+    let alive = true;
+    fetch(API + "/api/products", { cache: "no-store" })
+      .then((r) => {
+        if (!r.ok) throw new Error("Bad response");
+        return r.json();
+      })
+      .then((d) => {
+        if (alive) setItems(Array.isArray(d) ? d.map(fromApi) : []);
+      })
+      .catch(() => {
+        if (alive) setItems([]);
+      });
+    return () => {
+      alive = false;
+    };
   }, []);
+
+  // Popup: close on Esc and lock page scroll while it is open.
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.documentElement.classList.add("lock");
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("lock");
+    };
+  }, [selected]);
+
   const L = (i, f) => {
-    const s = lang === "am" ? "Am" : "";
+    const s = am ? "Am" : "";
     return (s && i[f + s]) || i[f === "name" ? "name" : "description"];
   };
+
+  // Category label: Amharic when the language is Amharic.
+  const catLabel = (c) => (am && CAT_AM[c]) || c;
+
+  const q = query.trim().toLowerCase();
   const cats = ["all", ...new Set((items || []).map((i) => i.category))];
-  const shown = (items || []).filter(
-    (i) => i.available !== false && (cat === "all" || i.category === cat),
-  );
+  const shown = (items || []).filter((i) => {
+    if (cat !== "all" && i.category !== cat) return false;
+    if (!q) return true;
+    return [i.name, i.nameAm, i.description, i.descAm].some(
+      (v) => v && v.toLowerCase().includes(q),
+    );
+  });
+
+  const searchPlaceholder = am ? "ምናሌውን ይፈልጉ…" : "Search the menu…";
+  const noMatch = am ? "ምንም አልተገኘም።" : "No matching items.";
+
+  const openItem = (i) => setSelected(i);
+
   return (
     <main className="mlist">
+      <div className="msearch">
+        <FaSearch className="msearch-icon" aria-hidden="true" />
+        <input
+          type="text"
+          className="inp msearch-input"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={searchPlaceholder}
+          aria-label={searchPlaceholder}
+        />
+        {query && (
+          <button
+            type="button"
+            className="msearch-clear"
+            onClick={() => setQuery("")}
+            aria-label={am ? "አጽዳ" : "Clear search"}
+          >
+            <FaTimes />
+          </button>
+        )}
+      </div>
+
       <div className="mlist-cats">
         {cats.map((c) => (
           <button
@@ -112,20 +134,30 @@ export default function MenuList() {
             onClick={() => setCat(c)}
             className={`btn ${cat === c ? "btn-gold" : "btn-ring"}`}
           >
-            {c === "all" ? t("all") : c}
+            {c === "all" ? t("all") : catLabel(c)}
           </button>
         ))}
       </div>
+
       {!items ? (
         <p className="mlist-msg">…</p>
       ) : !shown.length ? (
-        <p className="mlist-msg">{t("empty")}</p>
+        <p className="mlist-msg">{items.length ? noMatch : t("empty")}</p>
       ) : (
         <div className="mlist-grid" key={cat}>
           {shown.map((i, n) => (
             <div
               key={i.id}
               className="card mitem"
+              role="button"
+              tabIndex={0}
+              onClick={() => openItem(i)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openItem(i);
+                }
+              }}
               style={{ animationDelay: `${n * 70}ms` }}
             >
               <div className="mitem-img">
@@ -135,18 +167,55 @@ export default function MenuList() {
                 <h3 className="serif">{L(i, "name")}</h3>
                 <p className="mitem-desc">{L(i, "desc")}</p>
                 <span className="mitem-price">
-                  {i.price} {t("etb")}
+                  {formatPrice(i.price)} {t("etb")}
                 </span>
               </div>
             </div>
           ))}
         </div>
       )}
+
       <div className="mlist-back">
         <Link href="/" className="btn btn-ring">
           ← {t("back")}
         </Link>
       </div>
+
+      {selected && (
+        <div className="mmodal-backdrop" onClick={() => setSelected(null)}>
+          <div
+            className="mmodal card"
+            role="dialog"
+            aria-modal="true"
+            aria-label={L(selected, "name")}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="mmodal-close"
+              onClick={() => setSelected(null)}
+              aria-label={am ? "ዝጋ" : "Close"}
+              autoFocus
+            >
+              <FaTimes />
+            </button>
+            <div className="mmodal-img">
+              <img
+                src={selected.imageUrl || "/images/food.jpg"}
+                alt={selected.name}
+              />
+            </div>
+            <div className="mmodal-body">
+              <span className="mmodal-cat">{catLabel(selected.category)}</span>
+              <h3 className="serif">{L(selected, "name")}</h3>
+              <p className="mmodal-desc">{L(selected, "desc")}</p>
+              <span className="mitem-price mmodal-price">
+                {formatPrice(selected.price)} {t("etb")}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
