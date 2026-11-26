@@ -50,7 +50,8 @@ export default function MenuList() {
 
   useEffect(() => {
     let alive = true;
-    fetch(API + "/api/products", { cache: "no-store" })
+    // 👇 FIXED HERE: Changed from "/api/products" to "/products"
+    fetch(API + "/products", { cache: "no-store" })
       .then((r) => {
         if (!r.ok) throw new Error("Bad response");
         return r.json();
